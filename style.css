@@ -1,0 +1,456 @@
+/*
+Theme Name: Bugs & Bones
+Theme URI: https://github.com/ookpassant/bugsnbones
+Author: Bugs & Bones Gifts
+Author URI: https://bugs-bones-gifts.square.site
+Description: A WooCommerce block theme for Bugs & Bones Gifts — framed entomology, curio domes, bone curiosities and dissection kits, hand-made in the Forest of Dean. Built as a replacement for the shop's Square Online site, with a natural-history-cabinet aesthetic: specimen labels, mounted frames, bone and parchment tones.
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bugs-bones
+Tags: e-commerce, block-patterns, full-site-editing, block-styles, custom-colors, custom-logo, custom-menu, featured-images, editor-style, wide-blocks, accessibility-ready, threaded-comments, translation-ready
+*/
+
+/* -------------------------------------------------------------------------
+ * Bugs & Bones — supplementary styles
+ *
+ * Nearly all design tokens live in theme.json so the owner can change them
+ * from Appearance > Editor > Styles without touching code. This file only
+ * holds what theme.json cannot express: pseudo-elements, hover transitions,
+ * the specimen-label rules and the mounted-frame product cards.
+ * ---------------------------------------------------------------------- */
+
+/* --- Base ---------------------------------------------------------------- */
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* Fraunces is a variable font with an optical-size axis. Large display text
+   wants the high-contrast, tighter-fitting end of the range; body text the
+   sturdier end. */
+h1, h2, .bb-display {
+	font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 120;
+}
+
+h3, h4, h5, h6 {
+	font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 40;
+}
+
+/* --- Accessibility ------------------------------------------------------- */
+
+:where(a, button, input, select, textarea, summary, .wp-block-button__link):focus-visible {
+	outline: 2px solid var(--wp--preset--color--amber);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.skip-link:focus {
+	background-color: var(--wp--preset--color--bone);
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--small);
+	padding: 1rem 1.5rem;
+	z-index: 100000;
+}
+
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+/* --- Links --------------------------------------------------------------- */
+
+.wp-site-blocks a:where(:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content):not(.wp-block-post-title a):not(.wp-block-site-title a):not(.wc-block-components-product-image a)) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	transition: text-decoration-color 160ms ease, color 160ms ease;
+}
+
+.wp-site-blocks a:where(:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content)):hover {
+	text-decoration-color: currentColor;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.wp-block-button__link,
+.wp-element-button,
+button.wp-element-button {
+	transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.wp-block-button__link:hover,
+.wp-element-button:hover {
+	transform: translateY(-1px);
+}
+
+.wp-block-button__link:active,
+.wp-element-button:active {
+	transform: translateY(0);
+}
+
+/* Outline buttons: hairline, letterspaced — reads like a museum caption.
+   The colour is stated rather than inherited, because an outline button
+   placed on a light card inside a cover block would otherwise inherit the
+   cover's white text and disappear. */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border-width: 1px;
+	background-color: transparent;
+	color: var(--wp--preset--color--ink);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link.has-text-color {
+	color: inherit;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--ink);
+	border-color: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--bone);
+}
+
+/* Quiet link-style button with a moving rule under it. */
+.wp-block-button.is-style-bb-link > .wp-block-button__link {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	color: inherit;
+	padding: 0.25em 0;
+	position: relative;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.wp-block-button.is-style-bb-link > .wp-block-button__link::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	bottom: 0;
+	width: 100%;
+	height: 1px;
+	background-color: currentColor;
+	transform-origin: left;
+	transition: transform 220ms ease;
+}
+
+.wp-block-button.is-style-bb-link > .wp-block-button__link:hover::after {
+	transform: scaleX(0.4);
+}
+
+/* --- Light cards inside cover blocks -------------------------------------
+ * A cover block sets `color: #fff` on everything inside it. A pale card
+ * placed on top of a cover — the hero's specimen label, for instance —
+ * must opt back out, or its text turns white on cream and vanishes.
+ * ---------------------------------------------------------------------- */
+
+.wp-block-cover__inner-container :where(.has-bone-background-color, .has-parchment-background-color, .has-white-background-color):not(.has-text-color) {
+	color: var(--wp--preset--color--ink);
+}
+
+/* --- Specimen label ------------------------------------------------------
+ * The signature device of the theme: a small caps kicker sitting on a
+ * hairline, the way a pinned specimen is captioned in a collection drawer.
+ * ---------------------------------------------------------------------- */
+
+.bb-kicker {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	line-height: 1;
+}
+
+.bb-kicker.has-rule {
+	align-items: center;
+	display: flex;
+	gap: 0.9em;
+}
+
+.bb-kicker.has-rule::after {
+	content: "";
+	flex: 1 1 auto;
+	height: 1px;
+	background-color: currentColor;
+	opacity: 0.28;
+}
+
+.bb-kicker.is-centred.has-rule::before {
+	content: "";
+	flex: 1 1 auto;
+	height: 1px;
+	background-color: currentColor;
+	opacity: 0.28;
+}
+
+/* A pin-head dot, as on a mounted specimen. */
+.bb-pin::before {
+	content: "";
+	display: block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--amber);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--wp--preset--color--amber) 18%, transparent);
+	margin-bottom: 1.25rem;
+}
+
+.bb-pin.is-centred::before {
+	margin-inline: auto;
+}
+
+/* Binomial name, as written on a collection label. */
+.bb-binomial {
+	font-family: var(--wp--preset--font-family--heading);
+	font-style: italic;
+	letter-spacing: 0.01em;
+}
+
+/* --- Mounted frame -------------------------------------------------------
+ * Wraps an image in a mount/mat and a dark frame, echoing the shadow boxes
+ * the specimens are actually sold in.
+ * ---------------------------------------------------------------------- */
+
+.bb-frame {
+	background-color: var(--wp--preset--color--white);
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 12%, transparent);
+	box-shadow: var(--wp--preset--shadow--mounted);
+	padding: clamp(0.75rem, 2vw, 1.25rem);
+	position: relative;
+}
+
+.bb-frame::after {
+	content: "";
+	position: absolute;
+	inset: clamp(0.4rem, 1.1vw, 0.65rem);
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 14%, transparent);
+	pointer-events: none;
+}
+
+.bb-frame img {
+	display: block;
+	width: 100%;
+}
+
+/* --- Category tiles ------------------------------------------------------ */
+
+.bb-category-tile {
+	overflow: hidden;
+	position: relative;
+	isolation: isolate;
+}
+
+.bb-category-tile img {
+	transition: transform 600ms cubic-bezier(0.2, 0.7, 0.3, 1);
+	will-change: transform;
+}
+
+.bb-category-tile:hover img,
+.bb-category-tile:focus-within img {
+	transform: scale(1.045);
+}
+
+.bb-category-tile .wp-block-cover__background,
+.bb-category-tile .wp-block-cover__gradient-background {
+	transition: opacity 400ms ease;
+}
+
+.bb-category-tile:hover .wp-block-cover__gradient-background {
+	opacity: 0.82;
+}
+
+/* The tile heading sits on a photograph, so its link must take the heading's
+   light colour rather than the theme's default ink link colour. */
+.bb-category-tile .bb-tile-link,
+.bb-category-tile .bb-tile-link:hover {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Make the whole tile clickable from the heading link without nesting
+   interactive elements. */
+.bb-category-tile .bb-tile-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/* --- Rules and dividers -------------------------------------------------- */
+
+.wp-block-separator.is-style-bb-dotted {
+	border: 0;
+	border-top: 1px dashed color-mix(in srgb, currentColor 32%, transparent);
+	background: none;
+	opacity: 1;
+	height: 0;
+}
+
+.wp-block-separator.is-style-bb-hairline {
+	border: 0;
+	border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	background: none;
+	opacity: 1;
+	height: 0;
+}
+
+/* --- Header -------------------------------------------------------------- */
+
+.bb-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	backdrop-filter: saturate(140%) blur(8px);
+	-webkit-backdrop-filter: saturate(140%) blur(8px);
+	background-color: color-mix(in srgb, var(--wp--preset--color--bone) 88%, transparent);
+	border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 10%, transparent);
+}
+
+.admin-bar .bb-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .bb-header {
+		top: 46px;
+	}
+}
+
+.bb-header .wp-block-site-logo img {
+	transition: opacity 180ms ease;
+}
+
+.bb-header .wp-block-site-logo a:hover img {
+	opacity: 0.78;
+}
+
+/* Navigation: letterspaced caps with a rule that grows on hover. */
+.bb-header .wp-block-navigation-item__content {
+	position: relative;
+	text-decoration: none;
+}
+
+.bb-header .wp-block-navigation-item > .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: 0;
+	bottom: -0.45em;
+	height: 1px;
+	width: 100%;
+	background-color: currentColor;
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform 240ms ease;
+}
+
+.bb-header .wp-block-navigation-item:hover > .wp-block-navigation-item__content::after,
+.bb-header .wp-block-navigation-item.current-menu-item > .wp-block-navigation-item__content::after {
+	transform: scaleX(1);
+}
+
+/* Submenus sit as quiet cards rather than boxed dropdowns. */
+.bb-header .wp-block-navigation__submenu-container {
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 10%, transparent) !important;
+	box-shadow: var(--wp--preset--shadow--lifted);
+	padding-block: 0.5rem;
+}
+
+.bb-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content::after {
+	display: none;
+}
+
+/* Search in the header is an icon, not a filled button — it sits beside the
+   cart icon and should carry the same weight. */
+.bb-header .wp-block-search__button {
+	background-color: transparent;
+	border: 0;
+	color: inherit;
+	padding: 0.35rem;
+}
+
+.bb-header .wp-block-search__button svg {
+	fill: currentColor;
+	height: 1.5rem;
+	width: 1.5rem;
+}
+
+.bb-header .wp-block-search__button:hover {
+	color: var(--wp--preset--color--carmine);
+}
+
+.bb-header .wp-block-search__input {
+	background-color: var(--wp--preset--color--white);
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 18%, transparent);
+	border-radius: 2px;
+	padding: 0.6rem 0.8rem;
+}
+
+/* Announcement bar */
+.bb-announcement {
+	font-size: var(--wp--preset--font-size--x-small);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.bb-announcement p {
+	margin-block: 0;
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.bb-footer .wp-block-navigation {
+	gap: 0.6em 1.5em;
+}
+
+.bb-footer .wp-block-social-links .wp-social-link {
+	transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.bb-footer .wp-social-link:hover {
+	transform: translateY(-2px);
+}
+
+/* The logo is white artwork on a black field, so it needs a little breathing
+   room against the dark footer. */
+.bb-footer .wp-block-site-logo img {
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--bone) 22%, transparent);
+}
+
+/* --- Editor parity ------------------------------------------------------- */
+
+.editor-styles-wrapper .bb-frame::after {
+	display: none;
+}

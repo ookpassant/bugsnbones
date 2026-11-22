@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Photograph coming soon">
+	<rect width="600" height="600" fill="#FAF6EE"/>
+	<rect x="24" y="24" width="552" height="552" fill="none" stroke="#14110D" stroke-opacity="0.14"/>
+	<rect x="44" y="44" width="512" height="512" fill="#FFFFFF"/>
+	<rect x="44" y="44" width="512" height="512" fill="none" stroke="#14110D" stroke-opacity="0.1"/>
+	<g stroke="#14110D" stroke-opacity="0.3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M300 210v180"/>
+		<path d="M300 232c-28-34-74-44-104-26-26 16-30 52-12 80 20 30 68 46 116 42"/>
+		<path d="M300 232c28-34 74-44 104-26 26 16 30 52 12 80-20 30-68 46-116 42"/>
+		<path d="M300 328c-20 26-52 36-74 28"/>
+		<path d="M300 328c20 26 52 36 74 28"/>
+		<path d="M292 206l-18-28"/>
+		<path d="M308 206l18-28"/>
+	</g>
+	<circle cx="300" cy="196" r="7" fill="#B07A2E"/>
+	<text x="300" y="470" text-anchor="middle" font-family="Jost, Avenir Next, Segoe UI, sans-serif" font-size="17" letter-spacing="3.4" fill="#6E6456">PHOTOGRAPH TO FOLLOW</text>
+</svg>

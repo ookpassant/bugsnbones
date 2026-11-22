@@ -1,0 +1,15 @@
+# macOS / editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Dependencies and build output (none committed today, but keep them out)
+node_modules/
+vendor/
+*.log
+
+# Never commit a WordPress install or uploads alongside the theme
+wp-config.php
+wp-content/uploads/
