@@ -155,10 +155,13 @@
 	margin-bottom: var(--wp--preset--spacing--40);
 }
 
-.bb-shop .products {
+/* Selector weight matters: WooCommerce (and the grid reset further down this
+   file) zero the list's padding with `.woocommerce ul.products`. */
+.woocommerce .bb-shop ul.products,
+.bb-shop .woocommerce ul.products {
 	border-top: 1px solid var(--bb-hairline);
-	margin-top: var(--wp--preset--spacing--30);
-	padding-top: var(--wp--preset--spacing--50);
+	margin-top: var(--wp--preset--spacing--20);
+	padding-top: var(--wp--preset--spacing--40);
 }
 
 /* --- 3. Product grid ----------------------------------------------------- */
@@ -178,7 +181,7 @@
  * through `.woocommerce ul.products.columns-4 li.product { width: 22.05% }`
  * and friends. Those selectors outrank anything reasonable here, and they
  * would squeeze each card to a fraction of its CSS grid cell, so they are
- * overridden outright. This is the one place the theme needs !important.
+ * overridden outright.
  */
 .woocommerce ul.products li.product,
 .woocommerce-page ul.products li.product {
@@ -505,9 +508,22 @@
 	float: none;
 	grid-column: 1;
 	margin: 0;
-	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) + 7rem);
 	width: 100% !important;
+}
+
+/*
+ * The gallery follows the page down beside a long description. WooCommerce
+ * sets `position: relative` on it with a three-class selector; anything
+ * weaker leaves it relative, and `top` then simply shoves the gallery down
+ * the page and over whatever is below it. Hence the long selector, and why
+ * sticky and its offset are only ever declared together.
+ */
+@media (min-width: 901px) {
+	.woocommerce .bb-product div.product div.images.woocommerce-product-gallery,
+	.bb-product .woocommerce div.product div.images.woocommerce-product-gallery {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + 8.5rem);
+	}
 }
 
 .bb-product div.product .summary.entry-summary {
@@ -526,7 +542,8 @@
 }
 
 /* Gallery: the main image sits in a mount. */
-.bb-product .woocommerce-product-gallery__wrapper {
+.woocommerce .bb-product div.product div.images .woocommerce-product-gallery__wrapper,
+.bb-product .woocommerce div.product div.images .woocommerce-product-gallery__wrapper {
 	background-color: var(--wp--preset--color--white);
 	border: 1px solid var(--bb-hairline);
 	padding: clamp(0.75rem, 2vw, 1.5rem);
@@ -628,6 +645,21 @@
 	flex-wrap: wrap;
 	gap: 0.75rem;
 	margin: var(--wp--preset--spacing--30) 0 0;
+}
+
+/* WooCommerce's clearfix pseudo-elements become flex items here, and each one
+   costs a gap that pushes the button in from the column edge. */
+.woocommerce .bb-product div.product form.cart::before,
+.woocommerce .bb-product div.product form.cart::after,
+.bb-product .woocommerce div.product form.cart::before,
+.bb-product .woocommerce div.product form.cart::after {
+	content: none;
+}
+
+/* A piece sold individually still prints an empty quantity wrapper around a
+   hidden input. Left in the flex row it costs a gap and indents the button. */
+.bb-product .summary form.cart .quantity:has(input[type="hidden"]) {
+	display: none;
 }
 
 .woocommerce .quantity .qty {
@@ -781,6 +813,11 @@
 	position: relative;
 	text-decoration: none;
 	text-transform: uppercase;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+	background: none;
+	border-bottom-color: transparent;
 }
 
 .woocommerce .woocommerce-tabs ul.tabs li.active a,
@@ -1120,13 +1157,21 @@
 }
 
 .bb-footer-categories li {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
 	margin: 0 0 0.6rem;
 }
 
+.bb-footer .bb-footer-categories a,
 .bb-footer-categories a {
 	color: inherit;
-	font-size: var(--wp--preset--font-size--small);
+	font-size: 0.9375rem;
+	font-weight: 400; /* matches the navigation blocks in the neighbouring columns */
 	text-decoration: none;
+}
+
+.bb-footer-categories li:last-child {
+	margin-bottom: 0;
 }
 
 .bb-footer-categories a:hover {
@@ -1242,7 +1287,6 @@ p.no-comments {
 	.bb-product div.product .woocommerce-product-gallery,
 	.bb-product div.product .summary.entry-summary {
 		grid-column: 1;
-		position: static;
 	}
 }
 

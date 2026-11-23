@@ -12,10 +12,10 @@
 
 $bb_uri = get_template_directory_uri();
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( $bb_uri ); ?>/assets/images/hero-pinning.jpg","dimRatio":25,"customOverlayColor":"#14110D","isUserOverlayColor":true,"minHeight":88,"minHeightUnit":"vh","contentPosition":"center left","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<!-- wp:cover {"url":"<?php echo esc_url( $bb_uri ); ?>/assets/images/hero-pinning.jpg","dimRatio":20,"customOverlayColor":"#14110D","isUserOverlayColor":true,"minHeight":88,"minHeightUnit":"vh","contentPosition":"center left","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-cover alignfull has-custom-content-position is-position-center-left" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--40);min-height:88vh"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-20 has-background-dim" style="background-color:#14110D"></span><img class="wp-block-cover__image-background" alt="Butterflies being set and pinned on a workbench" src="<?php echo esc_url( $bb_uri ); ?>/assets/images/hero-pinning.jpg" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
 
-	<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"34rem","justifyContent":"left"}} -->
+	<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"40rem","justifyContent":"left"}} -->
 	<div class="wp-block-group">
 
 		<!-- wp:group {"className":"bb-pin","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|30"},"border":{"width":"1px","color":"#00000014"},"shadow":"var:preset|shadow|lifted"},"backgroundColor":"bone","textColor":"ink","layout":{"type":"constrained"}} -->

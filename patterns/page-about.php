@@ -45,7 +45,7 @@ $bb_uri = get_template_directory_uri();
 	<!-- /wp:paragraph -->
 
 	<!-- wp:quote {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}}} -->
-	<blockquote class="wp-block-quote"><!-- wp:paragraph -->
+	<blockquote class="wp-block-quote" style="margin-top:var(--wp--preset--spacing--40);margin-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph -->
 	<p>Nothing here was killed to be sold. The craft is in what you do with something after its life is over.</p>
 	<!-- /wp:paragraph --></blockquote>
 	<!-- /wp:quote -->

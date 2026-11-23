@@ -121,6 +121,7 @@
 			]
 		},
 		"spacing": {
+			"defaultSpacingSizes": false,
 			"blockGap": true,
 			"margin": true,
 			"padding": true,
@@ -164,6 +165,7 @@
 			]
 		},
 		"typography": {
+			"defaultFontSizes": false,
 			"customFontSize": true,
 			"dropCap": false,
 			"fluid": true,
@@ -592,6 +594,11 @@
 		}
 	},
 	"templateParts": [
+		{
+			"name": "announcement",
+			"title": "Announcement bar",
+			"area": "uncategorized"
+		},
 		{
 			"name": "header",
 			"title": "Header",

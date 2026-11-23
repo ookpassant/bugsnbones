@@ -51,8 +51,8 @@ $bb_steps = array(
 		?>
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30","padding":{"top":"var:preset|spacing|30"}},"border":{"top":{"color":"#14110d1f","width":"1px"}}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 		<div class="wp-block-group" style="border-top-color:#14110d1f;border-top-width:1px;padding-top:var(--wp--preset--spacing--30)">
-			<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.8125rem","letterSpacing":"0.2em","fontWeight":"500"},"color":{"text":"#B07A2E"}}} -->
-			<p class="has-text-color" style="color:#B07A2E;font-size:0.8125rem;font-weight:500;letter-spacing:0.2em">0<?php echo (int) $bb_i; ?></p>
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.8125rem","letterSpacing":"0.2em","fontWeight":"500"},"color":{"text":"#8E3B2C"}}} -->
+			<p class="has-text-color" style="color:#8E3B2C;font-size:0.8125rem;font-weight:500;letter-spacing:0.2em">0<?php echo (int) $bb_i; ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0.4rem"}},"layout":{"type":"constrained"}} -->

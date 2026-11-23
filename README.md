@@ -18,14 +18,20 @@ themselves.
 
 | | |
 |---|---|
-| WordPress | 6.5 or newer |
+| WordPress | 6.6 or newer — tested on 7.1 |
 | PHP | 7.4 or newer (8.1+ recommended) |
-| WooCommerce | 8.0 or newer — tested against 11.3. **9.4 or newer** if you sync with Square |
+| WooCommerce | 9.4 or newer — tested on 11.3 |
 | SSL | Required for taking payments |
 
-WooCommerce is optional in the strict sense: switch it off and the theme still
-works as a brochure site. The shop templates and all shop styling only load
-when it is active.
+Use current versions. The theme has only been run on the versions marked
+"tested"; the minimums are what its features need on paper (`theme.json`
+version 3 needs WordPress 6.6, the Square plugin needs WooCommerce 9.4), not
+versions it has been tried on.
+
+With WooCommerce switched off the site still loads without errors and the
+homepage drops its product grid, but the menus keep their shop links and the
+header its basket slot — it is a shop theme, not a brochure theme with a shop
+bolted on.
 
 ## Installing
 
@@ -44,7 +50,19 @@ when it is active.
 | About | Insert the **Page — About** pattern | Page — full width, no title |
 | Commissions | Insert the **Page — Commissions** pattern | Page — full width, no title |
 | Contact | Your own content | Default |
-| Delivery & collection, Returns, Caring for your piece, Where our specimens come from | Your own content — the footer already links to `/delivery/`, `/returns/`, `/care/` and `/sourcing/` | Default |
+| Delivery & collection | Your own content, at `/delivery/` | Default |
+| Returns | Your own content, at `/returns/` | Default |
+| Caring for your piece | Your own content, at `/care/` | Default |
+| Where our specimens come from | Your own content, at `/sourcing/` | Default |
+| Terms | Your own content, at `/terms/` | Default |
+| Privacy Policy | WordPress creates a draft for you — finish and publish it | Default |
+
+The header and footer already link to every page in this table, so **each of
+those links is a "page not found" until its page exists** with that address.
+Either create the page or delete the link (Appearance → Editor → Patterns →
+Template Parts). All the theme's built-in links also assume WordPress is
+installed at the root of the domain (`example.com/shop/`, not
+`example.com/blog/shop/`).
 
 > The two pattern pages **must** use the *Page — full width, no title*
 > template, set in the editor sidebar under **Page → Template**. They carry
@@ -73,15 +91,20 @@ carry on working.
 
 ### Do this in order — the order matters
 
-**1. Give every item in Square a SKU.**
+**1. Make sure every item in Square has a SKU.**
 
 This is the part people skip, and it is the part everything else depends on.
 SKU is the only thing the two systems use to recognise that a Square item and
 a WordPress product are the same thing. No SKU, no sync.
 
-`tools/square-skus.csv` is a worksheet for exactly this job: all 61 items with
-a suggested SKU, grouped by category. Work down it in Square (edit the item →
-SKU field) and you are done. The codes look like `BB-BUT-001`:
+First look at what you already have: open a few items in Square and check the
+SKU field. The public shop does not show SKUs, so whoever built this theme
+could not tell whether yours are filled in. **If your items already have
+unique SKUs, keep them and skip to step 2** — do not replace them.
+
+If they are blank, `tools/square-skus.csv` is a worksheet for filling them in:
+all 61 items with a suggested SKU, grouped by category. Work down it in Square
+(edit the item → SKU field). The codes look like `BB-BUT-001`:
 
 | Prefix | Category |
 |---|---|
@@ -127,8 +150,18 @@ Use one route or the other:
   **Products → Import**, and never connect the plugin.
 
 The CSV is worth keeping either way: it is a snapshot of the catalogue as it
-stood on 22 November 2026, with prices and photo links, and it does not depend
-on Square staying up.
+stood on 22 November 2026, with prices and photo links. It has been run through
+WooCommerce's own importer: all 15 columns map automatically, and all 61
+products come in with their categories nested correctly. Three things to know
+if you ever use it:
+
+- It uses the suggested `BB-…` SKUs from the worksheet, not whatever is in
+  Square.
+- The photo links point at Square's servers. Import while the Square Online
+  site still exists, or the photographs will not download.
+- It has no descriptions, and sets every item to a stock of 1, sold
+  individually. Correct the stock for anything made in batches (stickers,
+  badges, hair clips, kits).
 
 **5. Check the menu links.** The Shop menu in the header has a link per
 category, written to match the categories as they stand today. Square decides
@@ -139,9 +172,11 @@ it is always right and needs no attention — the header menu is the only place
 with fixed links.
 
 Two to look at in particular: **Domes** exists under both Butterflies and
-Beetles, so the single menu entry can only point at one of them; and
-**Other Insects, Spiders & Scorpions** has a comma in its name, which some
-importers treat as a separator and split into two categories.
+Beetles, so the single menu entry can only point at one of them (it points at
+the butterfly domes); and **Other Insects, Spiders & Scorpions** has a comma
+in its name, which importers tend to read as "two categories". The CSV escapes
+it properly; if a Square import ever splits it in two, merge them back under
+**Products → Categories**.
 
 ### What syncs, and what doesn't
 
@@ -220,15 +255,18 @@ correct anything that is not right:
 
 | Where | What it claims |
 |---|---|
+| Hero, and the footer | "Est. Lydney"; "hand-mounted in the Forest of Dean" |
+| **Made in Lydney** section and the whole **About** page | This is the big one. The story of how the business started, who buys the work, and how pieces are made (humidity chamber, cotton rag, acid-free board, museum methods) was **written to sound plausible, not taken from anything you said**. Treat it as a first draft in roughly the right voice and rewrite it as your own. |
 | Footer, and the copyright line | "Ethically sourced specimens" |
 | **Where specimens come from** section (homepage and About) | Captive-bred and licensed-breeder stock; insects that died naturally; bones found or from animals that died of natural causes |
 | Header announcement bar | Free UK delivery over £50; collection from Lydney |
 | **Assurances** section | Damaged frames replaced or refunded; posted within two working days |
 | **Commissions** page | Half the cost as a deposit; two to four weeks |
-| Product page, under the basket button | Packing, delivery and the contact email (edit in `inc/woocommerce.php`) |
+| Product page, under the basket button | Protective packing; *tracked* delivery; free collection; the contact email (edit in `inc/woocommerce.php`) |
+| Footer | The copyright year is typed in as 2026 and will not update itself |
 
-Everything except the last row is editable in **Appearance → Editor** without
-touching code.
+Everything except the product-page row is editable in **Appearance → Editor**
+without touching code.
 
 The commissions page has a marked placeholder where a form should go. Install
 a form plugin, build a form with Name, Email, Phone, What you have in mind and
@@ -241,7 +279,9 @@ Budget, then replace that paragraph with the plugin's block.
 Almost nothing needs code.
 
 - **Colours and fonts** — Appearance → Editor → Styles.
-- **Header and footer** — Appearance → Editor → Patterns → Template Parts.
+- **Header, footer and the black announcement bar** — Appearance → Editor →
+  Patterns → Template Parts. The announcement bar is its own part, so it
+  scrolls away while the menu stays put.
 - **Homepage sections** — Appearance → Editor → Templates → Front Page. Each
   section is a pattern; reorder or delete them freely.
 - **Which products are featured** on the homepage — select the grid in the
@@ -301,7 +341,7 @@ style.css           What theme.json can't express — hover states,
 functions.php       Setup, enqueues, block styles, pattern category
 inc/woocommerce.php Shop behaviour; only loaded when WooCommerce is active
 templates/          Block templates, including the WooCommerce ones
-parts/              Header and footer
+parts/              Announcement bar, header and footer
 patterns/           Homepage sections and ready-made pages
 tools/products.csv  Catalogue snapshot (backup / no-Square route)
 tools/square-skus.csv  SKU worksheet for the Square catalogue
@@ -322,11 +362,22 @@ expanded by the `the_content` filter, which never runs for a template, so a
 shortcode placed in a pattern prints as literal text on the front end. The
 homepage grid uses the Product Collection block for this reason.
 
-**One `!important` is used on purpose**, in `assets/css/woocommerce.css`.
-WooCommerce lays the product loop out with floats and percentage widths
-(`.woocommerce ul.products.columns-4 li.product { width: 22.05% }`). Those
-selectors outrank anything reasonable, and left alone they squeeze every card
-to a fraction of its CSS grid cell.
+**Overriding WooCommerce takes selector weight, and occasionally
+`!important`.** WooCommerce styles its markup with long selectors such as
+`.woocommerce div.product div.images` and
+`.woocommerce ul.products.columns-4 li.product { width: 22.05% }`. A tidy
+short selector in the theme simply loses, and loses silently — the gallery
+stays `position: relative`, the grid keeps its float widths, list padding
+stays zero. Where `assets/css/woocommerce.css` has a long selector or an
+`!important`, a comment says what it is beating. Keep those when editing.
+
+**`theme.json` switches WordPress's default type and spacing scales off.**
+`defaultFontSizes: false` and `defaultSpacingSizes: false` look like
+housekeeping and are not. With `theme.json` version 3, any size the theme
+defines under a name WordPress also uses (`small`, `medium`, `large`,
+`x-large`; spacing `20` to `70`) is *replaced by the WordPress default*
+unless those two settings are false. Remove them and the whole site quietly
+re-renders with half the padding and different text sizes.
 
 ### Two caches that will waste your afternoon
 
@@ -343,6 +394,16 @@ default on a new install. It is not a template problem, and it is confusing
 because the homepage still renders in full. **WooCommerce → Settings →
 General → Site visibility**, or `wp option update woocommerce_coming_soon no`.
 
+### Editing block markup by hand
+
+The editor compares each block's HTML with what it would have generated from
+the block's attributes, and offers "Attempt recovery" on anything that
+differs — a class missing, an attribute in the comment that the markup does
+not reflect, even an HTML comment inside a column. The front end does not
+care, so a page can look perfect and still be broken to edit. After changing a
+pattern, template or part by hand, open it in the Site Editor and check no
+block shows that warning.
+
 ### Sticky header
 
 `position: sticky` only works while the element's containing block is taller
@@ -351,20 +412,33 @@ than the element. The templates therefore let `wp:template-part` render the
 of the page root. If you wrap the header part in another group, sticky will
 silently stop working.
 
+Two more things the header depends on. It must not get a `backdrop-filter`,
+`filter` or `transform`: any of them traps the mobile menu overlay inside the
+header's own box. And it contains WooCommerce's account icon on purpose —
+WooCommerce adds that block to block-theme headers by itself if it is
+missing, wherever it likes, which used to push the logo off-centre.
+
 ### How this was tested
 
 Built and checked against a real WordPress 7.1.5 install with WooCommerce
 11.3.1, the WooCommerce Square plugin 5.5.3 active, and all 61 products
 imported:
 
-- Homepage, shop, product category, single product, cart, checkout and About
-  all render with no browser console errors and no PHP notices.
+- Homepage, shop, product category, single product, cart, checkout, About,
+  Commissions, a blog post, search and the 404 page all render with no browser
+  console errors and no PHP notices.
 - A product was added to the basket and carried through to checkout; the cart
   totals and order summary render correctly.
-- Every block referenced by a template is registered, and all nine patterns
-  render with no unexpanded block markup.
-- No horizontal overflow at 390 px wide; the layout was checked at phone and
-  desktop widths.
+- Every pattern, template and template part was parsed in the Site Editor:
+  no block is reported invalid.
+- The design tokens in `theme.json` were compared with the values the page
+  actually uses, and match.
+- `tools/products.csv` was imported with WooCommerce's own importer.
+- Checked by driving a browser: the header sticks and the logo sits on the
+  centre line, the mobile menu opens full-screen, the Shop submenu opens, a
+  click anywhere on a category tile follows its link, and no page scrolls
+  sideways at 390 px wide.
+- Text contrast meets WCAG AA (4.5:1) everywhere it was measured.
 
 Not covered, because a test install cannot:
 

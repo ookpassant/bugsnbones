@@ -4,10 +4,10 @@ Theme URI: https://github.com/ookpassant/bugsnbones
 Author: Bugs & Bones Gifts
 Author URI: https://bugs-bones-gifts.square.site
 Description: A WooCommerce block theme for Bugs & Bones Gifts — framed entomology, curio domes, bone curiosities and dissection kits, hand-made in the Forest of Dean. Built as a replacement for the shop's Square Online site, with a natural-history-cabinet aesthetic: specimen labels, mounted frames, bone and parchment tones.
-Requires at least: 6.5
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 1.0.0
+Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: bugs-bones
@@ -60,6 +60,19 @@ h3, h4, h5, h6 {
 	font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 40;
 }
 
+/* --- Page rhythm ----------------------------------------------------------
+ * WordPress puts its default block gap (1.5rem) between every pair of sibling
+ * blocks. Between full-bleed coloured bands that shows up as a stripe of page
+ * background: under the announcement bar, between the dark band and the
+ * parchment one, above the footer. Top-level parts and adjacent full-width
+ * bands sit flush instead; each band carries its own padding.
+ * ---------------------------------------------------------------------- */
+
+body .wp-site-blocks > * + *,
+body .wp-site-blocks .alignfull + .alignfull {
+	margin-block-start: 0;
+}
+
 /* --- Accessibility ------------------------------------------------------- */
 
 :where(a, button, input, select, textarea, summary, .wp-block-button__link):focus-visible {
@@ -100,6 +113,19 @@ h3, h4, h5, h6 {
 
 .wp-site-blocks a:where(:not(.wp-block-button__link):not(.wp-element-button):not(.wp-block-navigation-item__content)):hover {
 	text-decoration-color: currentColor;
+}
+
+/* Links on the dark bands. theme.json makes links ink, and their hover
+   carmine; both disappear against the shadow-box and ink backgrounds (the
+   footer's email address and Privacy / Terms links were all but invisible). */
+.has-shadowbox-background-color a:not(.wp-element-button),
+.has-ink-background-color a:not(.wp-element-button) {
+	color: inherit;
+}
+
+.has-shadowbox-background-color a:not(.wp-element-button):hover,
+.has-ink-background-color a:not(.wp-element-button):hover {
+	color: var(--wp--preset--color--white);
 }
 
 /* --- Buttons ------------------------------------------------------------- */
@@ -235,6 +261,7 @@ button.wp-element-button {
 /* Caps a block at a comfortable reading measure while leaving it aligned to
    the content edge rather than centred. */
 .bb-measure {
+	margin-inline-start: 0 !important; /* constrained layouts centre children with !important auto margins */
 	max-width: 46rem;
 }
 
@@ -265,7 +292,7 @@ button.wp-element-button {
  * the specimens are actually sold in.
  * ---------------------------------------------------------------------- */
 
-.bb-frame {
+.is-style-bb-frame {
 	background-color: var(--wp--preset--color--white);
 	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 12%, transparent);
 	box-shadow: var(--wp--preset--shadow--mounted);
@@ -273,7 +300,7 @@ button.wp-element-button {
 	position: relative;
 }
 
-.bb-frame::after {
+.is-style-bb-frame::after {
 	content: "";
 	position: absolute;
 	inset: clamp(0.4rem, 1.1vw, 0.65rem);
@@ -281,7 +308,7 @@ button.wp-element-button {
 	pointer-events: none;
 }
 
-.bb-frame img {
+.is-style-bb-frame img {
 	display: block;
 	width: 100%;
 }
@@ -304,13 +331,13 @@ button.wp-element-button {
 	transform: scale(1.045);
 }
 
-.bb-category-tile .wp-block-cover__background,
-.bb-category-tile .wp-block-cover__gradient-background {
+.bb-category-tile .wp-block-cover__background {
 	transition: opacity 400ms ease;
 }
 
-.bb-category-tile:hover .wp-block-cover__gradient-background {
-	opacity: 0.82;
+.bb-category-tile:hover .wp-block-cover__background,
+.bb-category-tile:focus-within .wp-block-cover__background {
+	opacity: 0.8;
 }
 
 /* The tile heading sits on a photograph, so its link must take the heading's
@@ -322,12 +349,26 @@ button.wp-element-button {
 }
 
 /* Make the whole tile clickable from the heading link without nesting
-   interactive elements. */
+   interactive elements.
+
+   The link's nearest positioned ancestor is the cover's inner container (the
+   caption strip), not the tile, so `inset: 0` would only cover the caption.
+   The pseudo-element is instead made far larger than any tile and the tile's
+   own `overflow: hidden` clips it — and its hit area — back to the tile. */
 .bb-category-tile .bb-tile-link::after {
 	content: "";
 	position: absolute;
-	inset: 0;
+	inset: -100vmax;
 	z-index: 1;
+}
+
+.bb-category-tile .bb-tile-link:focus-visible {
+	outline: none;
+}
+
+.bb-category-tile:focus-within {
+	outline: 2px solid var(--wp--preset--color--amber);
+	outline-offset: 3px;
 }
 
 /* --- Rules and dividers -------------------------------------------------- */
@@ -343,21 +384,80 @@ button.wp-element-button {
 .wp-block-separator.is-style-bb-hairline {
 	border: 0;
 	border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-	background: none;
+	/* A colour chosen for the separator arrives as an !important background
+	   class; the rule is drawn with the border, so keep the fill clear. */
+	background: none !important;
 	opacity: 1;
 	height: 0;
 }
 
 /* --- Header -------------------------------------------------------------- */
 
+/*
+ * Do not add backdrop-filter, filter or transform to .bb-header. Any of them
+ * turns the header into the containing block for fixed-position descendants,
+ * and the navigation block's mobile overlay is one: it would open clipped to
+ * the header's own box instead of covering the screen.
+ */
 .bb-header {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	backdrop-filter: saturate(140%) blur(8px);
-	-webkit-backdrop-filter: saturate(140%) blur(8px);
-	background-color: color-mix(in srgb, var(--wp--preset--color--bone) 88%, transparent);
+	background-color: var(--wp--preset--color--bone);
 	border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 10%, transparent);
+}
+
+/* Three true columns — menu, logo, icons — so the logo sits on the page's
+   centre line however wide the menu or the icon group happens to be. */
+.bb-header .bb-header-row {
+	align-items: center;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.bb-header .bb-header-row > :last-child {
+	justify-self: end;
+}
+
+.bb-header .wc-block-customer-account__account-icon {
+	height: 1.5rem;
+	width: 1.5rem;
+}
+
+.bb-header .wp-block-woocommerce-customer-account a {
+	color: inherit;
+	display: flex;
+	padding: 0.35rem;
+}
+
+.bb-header .wp-block-woocommerce-customer-account a:hover {
+	color: var(--wp--preset--color--carmine);
+}
+
+@media (max-width: 600px) {
+	.bb-header > .wp-block-group {
+		padding-bottom: 0.6rem !important;
+		padding-top: 0.6rem !important;
+	}
+
+	.bb-header .wp-block-site-logo img {
+		height: auto;
+		width: 56px;
+	}
+
+	.bb-header .bb-header-row > :last-child {
+		gap: 0.5rem;
+	}
+}
+
+/* Inside the mobile overlay the submenu is a plain indented list, not a card. */
+.bb-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	border: 0 !important;
+	box-shadow: none;
+}
+
+.bb-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content::after {
+	display: none;
 }
 
 .admin-bar .bb-header {
@@ -415,10 +515,20 @@ button.wp-element-button {
 
 /* Search in the header is an icon, not a filled button — it sits beside the
    cart icon and should carry the same weight. */
+.bb-header .wp-block-search,
+.bb-header .wp-block-search__inside-wrapper {
+	align-items: center;
+	display: flex;
+	margin: 0;
+}
+
 .bb-header .wp-block-search__button {
+	align-items: center;
 	background-color: transparent;
 	border: 0;
 	color: inherit;
+	display: flex;
+	margin: 0;
 	padding: 0.35rem;
 }
 
@@ -470,8 +580,3 @@ button.wp-element-button {
 	border: 1px solid color-mix(in srgb, var(--wp--preset--color--bone) 22%, transparent);
 }
 
-/* --- Editor parity ------------------------------------------------------- */
-
-.editor-styles-wrapper .bb-frame::after {
-	display: none;
-}

@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BUGS_BONES_VERSION', '1.0.0' );
+define( 'BUGS_BONES_VERSION', '1.1.0' );
 
 /**
  * Theme setup.
@@ -141,23 +141,6 @@ function bugs_bones_register_pattern_category(): void {
 	) );
 }
 add_action( 'init', 'bugs_bones_register_pattern_category', 9 );
-
-/**
- * The mounted-frame image style needs a wrapper class on the figure.
- */
-function bugs_bones_frame_style_class( string $block_content, array $block ): string {
-	if ( empty( $block['attrs']['className'] ) ) {
-		return $block_content;
-	}
-
-	if ( false === strpos( $block['attrs']['className'], 'is-style-bb-frame' ) ) {
-		return $block_content;
-	}
-
-	return str_replace( 'is-style-bb-frame', 'is-style-bb-frame bb-frame', $block_content );
-}
-add_filter( 'render_block_core/image', 'bugs_bones_frame_style_class', 10, 2 );
-add_filter( 'render_block_core/group', 'bugs_bones_frame_style_class', 10, 2 );
 
 /**
  * Load WooCommerce-specific adjustments only when the plugin is active, so
