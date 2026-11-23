@@ -36,7 +36,7 @@ $bb_steps = array(
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|50"}},"backgroundColor":"shadowbox","textColor":"bone","layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-group alignfull has-bone-color has-shadowbox-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 
-	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained","contentSize":"46rem"}} -->
+	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 	<div class="wp-block-group">
 		<!-- wp:paragraph {"className":"bb-kicker has-rule","style":{"color":{"text":"#b2a795"}}} -->
 		<p class="bb-kicker has-rule has-text-color" style="color:#b2a795">Honest about the material</p>
@@ -46,8 +46,8 @@ $bb_steps = array(
 		<h2 class="wp-block-heading has-text-color" style="color:#FAF6EE">The question everybody asks first</h2>
 		<!-- /wp:heading -->
 
-		<!-- wp:paragraph {"style":{"typography":{"fontSize":"1.125rem","lineHeight":"1.75"},"color":{"text":"#c9c0b0"},"spacing":{"margin":{"top":"var:preset|spacing|20"}}}} -->
-		<p class="has-text-color" style="color:#c9c0b0;margin-top:var(--wp--preset--spacing--20);font-size:1.125rem;line-height:1.75">It is a fair question, and the answer should be easy to find rather than buried in an FAQ. So here it is, start to finish.</p>
+		<!-- wp:paragraph {"className":"bb-measure","style":{"typography":{"fontSize":"1.125rem","lineHeight":"1.75"},"color":{"text":"#c9c0b0"},"spacing":{"margin":{"top":"var:preset|spacing|20"}}}} -->
+		<p class="bb-measure has-text-color" style="color:#c9c0b0;margin-top:var(--wp--preset--spacing--20);font-size:1.125rem;line-height:1.75">It is a fair question, and the answer should be easy to find rather than buried in an FAQ. So here it is, start to finish.</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

@@ -1110,6 +1110,39 @@
 	font-weight: 400;
 }
 
+/* Live category list in the footer ---------------------------------------- */
+
+.bb-footer-categories ul,
+.bb-footer-categories .wc-block-product-categories-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.bb-footer-categories li {
+	margin: 0 0 0.6rem;
+}
+
+.bb-footer-categories a {
+	color: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	text-decoration: none;
+}
+
+.bb-footer-categories a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.22em;
+}
+
+/* Child categories (British Butterflies, Domes) indent under their parent. */
+.bb-footer-categories li > ul {
+	margin: 0.6rem 0 0 0.9rem;
+}
+
+.bb-footer-categories li > ul a {
+	opacity: 0.78;
+}
+
 /* --- 8. Notices ---------------------------------------------------------- */
 
 .woocommerce-message,

@@ -74,7 +74,7 @@ $bb_tiles = array(
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"backgroundColor":"bone","layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-group alignfull has-bone-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 
-	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained"}} -->
+	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 	<div class="wp-block-group">
 		<!-- wp:paragraph {"className":"bb-kicker has-rule","textColor":"specimen"} -->
 		<p class="bb-kicker has-rule has-specimen-color has-text-color">The drawers</p>

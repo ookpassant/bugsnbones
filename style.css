@@ -232,6 +232,27 @@ button.wp-element-button {
 	margin-inline: auto;
 }
 
+/* Caps a block at a comfortable reading measure while leaving it aligned to
+   the content edge rather than centred. */
+.bb-measure {
+	max-width: 46rem;
+}
+
+/* --- Reviews ------------------------------------------------------------- */
+
+.bb-review {
+	box-shadow: var(--wp--preset--shadow--mounted);
+	height: 100%;
+}
+
+.bb-stars {
+	color: var(--wp--preset--color--amber);
+	font-size: 1rem;
+	letter-spacing: 0.22em;
+	line-height: 1;
+	margin: 0;
+}
+
 /* Binomial name, as written on a collection label. */
 .bb-binomial {
 	font-family: var(--wp--preset--font-family--heading);
