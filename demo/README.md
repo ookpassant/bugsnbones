@@ -16,6 +16,8 @@ menus, product pages, basket and checkout all work.
   in it, and it resets to the beginning every time the link is opened.
 - Nothing can be bought. No payment method is set up, so checkout stops at
   "no payment methods available".
+- The contact and commission forms work and say thank you, but the demo
+  cannot send email, so nothing she types goes anywhere.
 - The "What people say" section shows placeholder text on purpose, and the
   Delivery, Returns, Care, Sourcing, Terms and Privacy pages are one-line
   stand-ins. Those are hers to write.

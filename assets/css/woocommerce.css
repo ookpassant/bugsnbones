@@ -512,19 +512,10 @@
 }
 
 /*
- * The gallery follows the page down beside a long description. WooCommerce
- * sets `position: relative` on it with a three-class selector; anything
- * weaker leaves it relative, and `top` then simply shoves the gallery down
- * the page and over whatever is below it. Hence the long selector, and why
- * sticky and its offset are only ever declared together.
+ * The gallery is deliberately NOT sticky. A sticky gallery stays put for the
+ * whole height of the product grid, not just beside the summary, so it rides
+ * down the page over the description tabs and the related products.
  */
-@media (min-width: 901px) {
-	.woocommerce .bb-product div.product div.images.woocommerce-product-gallery,
-	.bb-product .woocommerce div.product div.images.woocommerce-product-gallery {
-		position: sticky;
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + 8.5rem);
-	}
-}
 
 .bb-product div.product .summary.entry-summary {
 	float: none;

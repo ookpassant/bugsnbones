@@ -44,8 +44,12 @@ bolted on.
 2. Activate it.
 3. Install and activate **WooCommerce**, and run its setup wizard. Set the
    country to United Kingdom and the currency to GBP.
-4. Set the logo under **Appearance → Editor → Styles**, or upload
-   `assets/images/logo-src.png`.
+4. Set the logo: open **Appearance → Editor**, click the logo in the header
+   and upload `assets/images/logo.png`. That file is the logo as dark
+   line-work on a transparent background, so it can be shown larger than the
+   old white-on-black square; the footer turns it light automatically. (It
+   was made from the 500-pixel logo on the Square site. If a larger original
+   exists, use that instead — dark on transparent — for a crisper result.)
 
 ### Pages to create
 
@@ -53,7 +57,7 @@ bolted on.
 |---|---|---|
 | About | Insert the **Page — About** pattern | Page — full width, no title |
 | Commissions | Insert the **Page — Commissions** pattern | Page — full width, no title |
-| Contact | Your own content | Default |
+| Contact | Insert the **Page — Contact** pattern | Page — full width, no title |
 | Delivery & collection | Your own content, at `/delivery/` | Default |
 | Returns | Your own content, at `/returns/` | Default |
 | Caring for your piece | Your own content, at `/care/` | Default |
@@ -68,7 +72,7 @@ Template Parts). The built-in links are written as `/shop/`, `/about/` and so
 on; if WordPress is installed in a sub-folder (`example.com/new/`) the theme
 adds the folder to them automatically.
 
-> The two pattern pages **must** use the *Page — full width, no title*
+> The three pattern pages **must** use the *Page — full width, no title*
 > template, set in the editor sidebar under **Page → Template**. They carry
 > their own headings and full-bleed bands, so on the default template you get
 > the page title twice and the coloured sections stop short of the edges.
@@ -165,11 +169,13 @@ if you ever use it:
   site still exists, or the photographs will not download.
 - It carries the 17 product descriptions found on the Square shop. Another 38
   products have no description there, so theirs are blank. The remaining six
-  were no longer listed when descriptions were collected on 10 December, so
-  could not be checked: Death's Head Hawk Moth Frame, European Swallowtail,
-  Fox Tooth Mini Frame, Herminia Glider Dome, Orange Gull and Tarot Tawny
-  Rajah. Those six are still in the file, with stock 1 — remove them, or set
-  them to out of stock, if they have sold.
+  have sold and are marked out of stock in the file: Death's Head Hawk Moth
+  Frame, European Swallowtail, Fox Tooth Mini Frame, Herminia Glider Dome,
+  Orange Gull and Tarot Tawny Rajah. The theme shows sold pieces greyed, with
+  "found a home". To hide them instead: **WooCommerce → Settings → Products →
+  Inventory → Hide out of stock items**. (Two homepage tiles use photographs
+  of sold pieces — the Moths and Bones tiles — and Moths now has nothing in
+  stock.)
 - It sets every item to a stock of 1, sold individually. Correct the stock
   for anything made in batches (stickers, badges, hair clips, kits).
 
@@ -274,13 +280,64 @@ correct anything that is not right:
 | **Commissions** page | Half the cost as a deposit; two to four weeks |
 | Product page, under the basket button | Protective packing; *tracked* delivery; free collection; the contact email (edit in `inc/woocommerce.php`) |
 | Footer | The copyright year is typed in as 2026 and will not update itself |
+| Contact page | "Ask anything" introduction and the "Other ways to reach us" details |
+| Both forms | "You will get a reply… usually within a couple of days" on the thank-you message (edit in `inc/enquiries.php`) |
 
-Everything except the product-page row is editable in **Appearance → Editor**
-without touching code.
+Everything except the product-page and form rows is editable in
+**Appearance → Editor** (or on the page itself) without touching code.
 
-The commissions page has a marked placeholder where a form should go. Install
-a form plugin, build a form with Name, Email, Phone, What you have in mind and
-Budget, then replace that paragraph with the plugin's block.
+---
+
+## The contact and commission forms
+
+Both forms are part of the theme — there is no form plugin to install. The
+Contact and Commissions page patterns already contain them. To put one on any
+other page, add a **Shortcode** block containing `[bugs_bones_form]` or
+`[bugs_bones_form type="commission"]`.
+
+**Where enquiries go.** Every enquiry is emailed to you *and* kept on the
+website under **Enquiries** in the admin menu. The email is the notification;
+the copy on the site is the record, so nothing is lost if an email goes
+astray. Replying to the email replies to the customer.
+
+- Set the address under **Settings → General → Send website enquiries to**.
+  Left empty, it uses the site's Administration Email Address.
+- If the Enquiries screen ever says enquiries "could not be emailed", your
+  web host is not sending mail for the site. That is common, and an SMTP
+  plugin (WP Mail SMTP is the usual one) fixes it. Worth setting up before
+  launch regardless: mail sent by web hosts often lands in junk.
+
+**Spam.** The forms filter spam in layers, with nothing for visitors to solve:
+
+- A form that was never actually loaded from your site is refused. So is
+  more than five messages from one address in ten minutes.
+- Everything else is scored on the tell-tale signs: a hidden trap field
+  filled in, sent within three seconds, no real browser behind it, links,
+  the same message repeated, or any word you list under **Settings →
+  Discussion → Disallowed Comment Keys**.
+- Anything that scores badly is **held, not deleted**. It appears under
+  **Enquiries → Held as spam** with the reasons, is not emailed to you, and
+  is cleared automatically after 30 days. If a real message is ever held,
+  **Not spam — send it to me** delivers it.
+
+Glance at the held folder now and then for the first few weeks. Two stronger
+filters switch themselves on if you want them; most small shops never need to:
+
+- **Akismet** — install and activate the Akismet plugin with a key, and the
+  forms start asking it about each message.
+- **Cloudflare Turnstile** (an "I am human" tick-box) — create a free
+  Turnstile widget at Cloudflare and add its two keys to `wp-config.php`:
+
+  ```php
+  define( 'BUGS_BONES_TURNSTILE_SITE_KEY', 'your-site-key' );
+  define( 'BUGS_BONES_TURNSTILE_SECRET_KEY', 'your-secret-key' );
+  ```
+
+**Privacy.** An enquiry stores the name, email, phone, budget and message the
+person typed, and nothing else — no IP address. Say so in your privacy policy,
+and delete old enquiries when you no longer need them. Akismet and Turnstile,
+if you turn them on, do send the visitor's IP address to those companies; the
+privacy policy should mention that too.
 
 ---
 
@@ -292,6 +349,9 @@ Almost nothing needs code.
 - **Header, footer and the black announcement bar** — Appearance → Editor →
   Patterns → Template Parts. The announcement bar is its own part, so it
   scrolls away while the menu stays put.
+- **The "Built by Hopkins Action" mark** at the foot of the footer is the
+  `patterns/credit.php` pattern; its image is
+  `assets/images/hopkins-action.png`.
 - **Homepage sections** — Appearance → Editor → Templates → Front Page. Each
   section is a pattern; reorder or delete them freely.
 - **Which products are featured** on the homepage — select the grid in the
@@ -350,6 +410,7 @@ style.css           What theme.json can't express — hover states,
                     the specimen-label rules, mounted frames
 functions.php       Setup, enqueues, block styles, pattern category
 inc/woocommerce.php Shop behaviour; only loaded when WooCommerce is active
+inc/enquiries.php   Contact and commission forms, spam filtering, Enquiries screen
 templates/          Block templates, including the WooCommerce ones
 parts/              Announcement bar, header and footer
 patterns/           Homepage sections and ready-made pages
@@ -378,8 +439,8 @@ homepage grid uses the Product Collection block for this reason.
 `.woocommerce div.product div.images` and
 `.woocommerce ul.products.columns-4 li.product { width: 22.05% }`. A tidy
 short selector in the theme simply loses, and loses silently — the gallery
-stays `position: relative`, the grid keeps its float widths, list padding
-stays zero. Where `assets/css/woocommerce.css` has a long selector or an
+keeps no mount padding, the grid keeps its float widths, list padding stays
+zero. Where `assets/css/woocommerce.css` has a long selector or an
 `!important`, a comment says what it is beating. Keep those when editing.
 
 **`theme.json` switches WordPress's default type and spacing scales off.**
@@ -450,6 +511,13 @@ imported:
   click anywhere on a category tile follows its link, and no page scrolls
   sideways at 390 px wide.
 - Text contrast meets WCAG AA (4.5:1) everywhere it was measured.
+- The forms were tested as a person in a browser and as several kinds of bot:
+  no token, forged token, instant submission with the trap field filled, no
+  JavaScript with and without links, repeated messages, flooding, and an
+  attempt to inject email headers. Also with the web host refusing to send
+  mail, and with Turnstile switched on using Cloudflare's test keys.
+- Scrolling a product page: the photograph never overlaps the tabs or the
+  related products (it once did, when it was made sticky).
 
 Not covered, because a test install cannot:
 

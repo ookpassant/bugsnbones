@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BUGS_BONES_VERSION', '1.1.0' );
+define( 'BUGS_BONES_VERSION', '1.2.0' );
 
 /**
  * Theme setup.
@@ -176,6 +176,11 @@ function bugs_bones_subdirectory_links( $block_content ) {
 	return preg_replace( $pattern, 'href="/' . $path . '/', $block_content ) ?? $block_content;
 }
 add_filter( 'render_block', 'bugs_bones_subdirectory_links' );
+
+/**
+ * Contact and commission forms, with their spam filtering and admin screen.
+ */
+require_once get_template_directory() . '/inc/enquiries.php';
 
 /**
  * Load WooCommerce-specific adjustments only when the plugin is active, so

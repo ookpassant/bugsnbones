@@ -7,7 +7,7 @@ Description: A WooCommerce block theme for Bugs & Bones Gifts — framed entomol
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 1.1.0
+Version: 1.2.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: bugs-bones
@@ -265,6 +265,119 @@ button.wp-element-button {
 	max-width: 46rem;
 }
 
+/* --- Enquiry forms --------------------------------------------------------
+ * The contact and commission forms printed by [bugs_bones_form].
+ * ---------------------------------------------------------------------- */
+
+.bb-form {
+	scroll-margin-top: 11rem; /* clears the sticky header when the page returns to #bb-enquiry */
+	text-align: left;
+}
+
+.bb-form__field {
+	margin: 0 0 var(--wp--preset--spacing--30);
+}
+
+.bb-form label {
+	color: var(--wp--preset--color--specimen);
+	display: block;
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	margin-bottom: 0.5rem;
+	text-transform: uppercase;
+}
+
+.bb-form__optional {
+	font-weight: 300;
+	letter-spacing: 0.04em;
+	text-transform: none;
+}
+
+.bb-form input[type="text"],
+.bb-form input[type="email"],
+.bb-form input[type="tel"],
+.bb-form textarea {
+	background-color: var(--wp--preset--color--white);
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink) 24%, transparent);
+	border-radius: 2px;
+	box-sizing: border-box;
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 1rem; /* 16px minimum stops iOS zooming the page on focus */
+	line-height: 1.5;
+	min-height: 3.25rem;
+	padding: 0.85rem 1rem;
+	width: 100%;
+}
+
+.bb-form textarea {
+	min-height: 9rem;
+	resize: vertical;
+}
+
+.bb-form input:focus,
+.bb-form textarea:focus {
+	border-color: var(--wp--preset--color--ink);
+	outline: 2px solid color-mix(in srgb, var(--wp--preset--color--amber) 55%, transparent);
+	outline-offset: 1px;
+}
+
+.bb-form__field.has-error input,
+.bb-form__field.has-error textarea {
+	border-color: var(--wp--preset--color--carmine);
+}
+
+.bb-form__error {
+	color: var(--wp--preset--color--carmine);
+	display: block;
+	font-size: var(--wp--preset--font-size--small);
+	margin-top: 0.4rem;
+}
+
+.bb-form__alert {
+	background-color: var(--wp--preset--color--parchment);
+	border-top: 2px solid var(--wp--preset--color--carmine);
+	font-size: var(--wp--preset--font-size--small);
+	margin: 0 0 var(--wp--preset--spacing--30);
+	padding: 1rem 1.25rem;
+}
+
+.bb-form--sent {
+	background-color: var(--wp--preset--color--parchment);
+	border-top: 2px solid var(--wp--preset--color--beetle);
+	padding: 1.5rem;
+}
+
+.bb-form--sent p {
+	margin: 0;
+}
+
+.bb-form__actions {
+	margin: var(--wp--preset--spacing--30) 0 0;
+}
+
+.bb-form__actions button {
+	cursor: pointer;
+	width: 100%;
+}
+
+.bb-form__small {
+	color: var(--wp--preset--color--specimen);
+	font-size: var(--wp--preset--font-size--x-small);
+	margin: 1rem 0 0;
+}
+
+/* The honeypot: out of sight for people, in plain view for bots. Moved off
+   screen rather than display:none, which the smarter bots skip. */
+.bb-form__reference {
+	height: 1px;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}
+
 /* --- Reviews ------------------------------------------------------------- */
 
 .bb-review {
@@ -442,7 +555,7 @@ button.wp-element-button {
 
 	.bb-header .wp-block-site-logo img {
 		height: auto;
-		width: 56px;
+		width: 68px;
 	}
 
 	.bb-header .bb-header-row > :last-child {
@@ -574,9 +687,26 @@ button.wp-element-button {
 	transform: translateY(-2px);
 }
 
-/* The logo is white artwork on a black field, so it needs a little breathing
-   room against the dark footer. */
+/* The logo is dark line-work on a transparent background. On the dark footer
+   it is flipped to light, so one logo upload serves both places. */
 .bb-footer .wp-block-site-logo img {
-	border: 1px solid color-mix(in srgb, var(--wp--preset--color--bone) 22%, transparent);
+	filter: brightness(0) invert(1);
+	opacity: 0.92;
+}
+
+/* The maker's credit at the very foot. */
+.bb-credit a {
+	display: inline-block;
+	opacity: 0.72;
+	transition: opacity 180ms ease;
+}
+
+.bb-credit a:hover,
+.bb-credit a:focus-visible {
+	opacity: 1;
+}
+
+.bb-credit .wp-block-image {
+	margin-bottom: 0;
 }
 

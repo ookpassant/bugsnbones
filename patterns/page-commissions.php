@@ -5,7 +5,7 @@
  * Categories: bugs-bones, page, contact
  * Block Types: core/post-content
  * Post Types: page
- * Description: A commissions page with what is possible, rough prices, how it works, and a place to drop in a quote form.
+ * Description: A commissions page with what is possible, how it works, and the commission quote form.
  * Keywords: commission, custom, bespoke, quote, enquiry
  * Viewport width: 1400
  *
@@ -88,13 +88,9 @@ $bb_steps = array(
 	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"var:preset|spacing|40"}},"border":{"width":"1px","color":"#14110d1f"}},"backgroundColor":"white","layout":{"type":"constrained","contentSize":"34rem"}} -->
 	<div class="wp-block-group has-border-color has-white-background-color has-background" style="border-color:#14110d1f;border-width:1px;margin-top:var(--wp--preset--spacing--40);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)">
 
-		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"0.9375rem","lineHeight":"1.7"}},"textColor":"specimen"} -->
-		<p class="has-text-align-center has-specimen-color has-text-color" style="font-size:0.9375rem;line-height:1.7"><strong>Add your form here.</strong> Install a form plugin, build a form with the fields Name, Email, Phone, What you have in mind, and Budget, then replace this paragraph with that plugin's block or shortcode.</p>
-		<!-- /wp:paragraph -->
-
-		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"0.9375rem"},"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} -->
-		<p class="has-text-align-center" style="margin-top:var(--wp--preset--spacing--30);font-size:0.9375rem">Or email <a href="mailto:boneybones10@outlook.com">boneybones10@outlook.com</a> directly.</p>
-		<!-- /wp:paragraph -->
+		<!-- wp:shortcode -->
+		[bugs_bones_form type="commission"]
+		<!-- /wp:shortcode -->
 
 	</div>
 	<!-- /wp:group -->
