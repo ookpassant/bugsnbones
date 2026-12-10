@@ -444,11 +444,35 @@
 	filter: saturate(0.35) opacity(0.72);
 }
 
-.woocommerce ul.products li.product.outofstock .woocommerce-loop-product__title::after {
-	color: var(--bb-muted);
-	content: " — found a home";
-	font-size: 0.8125rem;
-	font-style: italic;
+/* "You missed it": a piece that sold within the last week. */
+.bb-missed {
+	background-color: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--bone);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	inset-inline-start: 0.75rem;
+	letter-spacing: 0.14em;
+	line-height: 1;
+	padding: 0.55em 0.9em;
+	position: absolute;
+	text-transform: uppercase;
+	top: 0.75rem;
+	z-index: 2;
+}
+
+/* The quieter version, for things made in batches that will be back. */
+.bb-missed--soldout {
+	background-color: var(--wp--preset--color--bone);
+	border: 1px solid var(--bb-hairline-strong);
+	color: var(--wp--preset--color--ink);
+}
+
+/* On the product's own page the badge sits on the corner of the photograph. */
+.bb-product div.product > .bb-missed {
+	inset-inline-start: 1rem;
+	top: 1rem;
+	z-index: 4;
 }
 
 /* Pagination */
@@ -660,8 +684,8 @@
 	color: var(--wp--preset--color--ink);
 	font-family: var(--wp--preset--font-family--body);
 	font-size: var(--wp--preset--font-size--small);
-	height: 100%;
-	min-height: 3.25rem;
+	box-sizing: border-box;
+	height: 3.5rem; /* matches the add-to-basket button beside it */
 	padding: 0.5rem;
 	text-align: center;
 	width: 4.5rem;
@@ -678,7 +702,7 @@
 	font-size: var(--wp--preset--font-size--x-small);
 	font-weight: 500;
 	letter-spacing: 0.14em;
-	min-height: 3.25rem;
+	min-height: 3.5rem;
 	padding: 1rem 2rem;
 	text-transform: uppercase;
 	transition: background-color 180ms ease, border-color 180ms ease;

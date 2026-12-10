@@ -6,7 +6,7 @@ A one-tap demo of the theme, running in
 **https://playground.wordpress.net/?mode=seamless&login=no&blueprint-url=https://raw.githubusercontent.com/ookpassant/bugsnbones/wobot/fervent-fermi-s1733d/demo/blueprint.json**
 
 It starts a complete copy of WordPress inside the visitor's own browser, with
-this theme, WooCommerce, the 61 products and the main pages already in place.
+this theme, WooCommerce, the 62 products and the main pages already in place.
 It takes roughly 15–30 seconds to start, then behaves like the real site:
 menus, product pages, basket and checkout all work.
 
@@ -21,6 +21,9 @@ menus, product pages, basket and checkout all work.
 - The "What people say" section shows placeholder text on purpose, and the
   Delivery, Returns, Care, Sourcing, Terms and Privacy pages are one-line
   stand-ins. Those are hers to write.
+- Six pieces are marked as just sold, to show the "You missed it" badge. The
+  demo runs on the real calendar, so a week after the snapshot was made they
+  drop out of its shop, exactly as they would on the real site.
 - A recent phone or computer is best. It is a lot for an old phone to run.
 
 ## When it works, and when it stops working

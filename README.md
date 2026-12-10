@@ -111,7 +111,7 @@ could not tell whether yours are filled in. **If your items already have
 unique SKUs, keep them and skip to step 2** — do not replace them.
 
 If they are blank, `tools/square-skus.csv` is a worksheet for filling them in:
-all 61 items with a suggested SKU, grouped by category. Work down it in Square
+all 62 items with a suggested SKU, grouped by category. Work down it in Square
 (edit the item → SKU field). The codes look like `BB-BUT-001`:
 
 | Prefix | Category |
@@ -149,7 +149,7 @@ website.
 `tools/products.csv` is a **backup and reference**, not part of this route.
 
 "Import all Products from Square" creates a new WooCommerce product for every
-Square item. If you have already imported the CSV, you get **61 duplicates**.
+Square item. If you have already imported the CSV, you get **62 duplicates**.
 Use one route or the other:
 
 - **Syncing with Square** (what you're doing) → import from Square, ignore the
@@ -159,7 +159,7 @@ Use one route or the other:
 
 The CSV is worth keeping either way: it is a snapshot of the catalogue as it
 stood on 22 November 2026, with prices and photo links. It has been run through
-WooCommerce's own importer: all 15 columns map automatically, and all 61
+WooCommerce's own importer: all 16 columns map automatically, and all 62
 products come in with their categories nested correctly. Three things to know
 if you ever use it:
 
@@ -171,13 +171,17 @@ if you ever use it:
   products have no description there, so theirs are blank. The remaining six
   have sold and are marked out of stock in the file: Death's Head Hawk Moth
   Frame, European Swallowtail, Fox Tooth Mini Frame, Herminia Glider Dome,
-  Orange Gull and Tarot Tawny Rajah. The theme shows sold pieces greyed, with
-  "found a home". To hide them instead: **WooCommerce → Settings → Products →
-  Inventory → Hide out of stock items**. (Two homepage tiles use photographs
-  of sold pieces — the Moths and Bones tiles — and Moths now has nothing in
-  stock.)
-- It sets every item to a stock of 1, sold individually. Correct the stock
-  for anything made in batches (stickers, badges, hair clips, kits).
+  Orange Gull and Tarot Tawny Rajah. Imported that way they show as "You
+  missed it" for a week from the day of the import, then drop out of the shop
+  (see *Sold pieces* below). (Two homepage tiles use photographs of sold
+  pieces — the Moths and Bones tiles — and Moths now has nothing in stock.)
+- Stock levels are the ones Square showed on 10 December 2026. Anything with
+  more than one in stock is set up as a multiple (customers can buy several);
+  everything else is a one-off with a stock of 1.
+- "Beetlejuice" M.Dome had sold by then and is marked out of stock. The Owl
+  Pellet Dissection Kit was no longer listed in the Square shop at all; the
+  file has it as a multiple that is sold out for now. Correct that if there
+  are kits to sell.
 
 **5. Check the menu links.** The Shop menu in the header has a link per
 category, written to match the categories as they stand today. Square decides
@@ -358,6 +362,47 @@ Almost nothing needs code.
   Front Page template and change the Product Collection block's source. It is
   set to best sellers.
 
+### One-offs and multiples
+
+Most of the shop is one-of-a-kind, and the theme treats a product that way
+unless it has reason not to. Things made in batches — badges, stickers,
+earrings, kits — are *multiples*, and behave differently:
+
+| | One-off | Multiple |
+|---|---|---|
+| In stock | "One of a kind" | "12 in stock", with a quantity box |
+| One left | "One of a kind" | "Last one in stock" |
+| Sold | **You missed it** for a week, then leaves the shop | **Sold out for now**, and stays in the shop until restocked |
+
+You do not have to mark anything. A product counts as a multiple if it has
+ever had **more than one in stock** (the theme remembers, so it still counts
+when the last one has gone), or it is in the **Kits** or **Accessories**
+category. To force one that neither rule catches, give it the product tag
+`multiple`.
+
+So with Square as the catalogue, the stock count you enter there decides it:
+enter 5 and the website treats it as a multiple; enter 1 and it is a one-off.
+
+### Sold pieces
+
+When a one-off sells — through the website, or at a fair with the sale coming
+through from Square — nothing needs doing by hand:
+
+- **For the first week** it stays in the shop, greyed, with a **You missed
+  it** badge, and cannot be added to a basket.
+- **After a week** it is taken out of the shop, the category pages and
+  search. Its own page still works for anyone following an old link, and
+  says the piece has found a home.
+- **If it comes back into stock** it reappears as normal.
+
+Two things to know. Leave **WooCommerce → Settings → Products → Inventory →
+Hide out of stock items from the catalog** switched *off*: with it on, pieces
+vanish the instant they sell and the "You missed it" week never happens. And
+if you hide a product yourself, the theme leaves it hidden.
+
+A developer can change the seven days with the `bugs_bones_sold_visible_days`
+filter.
+
 ### The reviews section
 
 The homepage has a **What people say** band with three quote cards. The quotes
@@ -493,7 +538,7 @@ missing, wherever it likes, which used to push the logo off-centre.
 ### How this was tested
 
 Built and checked against a real WordPress 7.1.5 install with WooCommerce
-11.3.1, the WooCommerce Square plugin 5.5.3 active, and all 61 products
+11.3.1, the WooCommerce Square plugin 5.5.3 active, and all 62 products
 imported:
 
 - Homepage, shop, product category, single product, cart, checkout, About,
@@ -518,6 +563,10 @@ imported:
   mail, and with Turnstile switched on using Cloudflare's test keys.
 - Scrolling a product page: the photograph never overlaps the tabs or the
   related products (it once did, when it was made sticky).
+- Sold pieces: a sale made through an order and one arriving as a stock
+  change are both recorded; the badge shows for seven days; after that the
+  piece leaves the shop, categories and search but keeps its own page;
+  restocking brings it back; a piece the owner hid herself stays hidden.
 
 Not covered, because a test install cannot:
 

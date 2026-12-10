@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Bugs & Bones — theme preview",
-		"description": "A throwaway copy of the Bugs & Bones shop: the theme, WooCommerce, the 61 products and the main pages. Nothing here is saved, and no order can be paid for.",
+		"description": "A throwaway copy of the Bugs & Bones shop: the theme, WooCommerce, the 62 products and the main pages. Nothing here is saved, and no order can be paid for.",
 		"author": "ookpassant"
 	},
 	"landingPage": "/",

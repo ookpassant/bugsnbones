@@ -1,62 +1,63 @@
-Item name in Square,SKU to set in Square,Price,Category
-Bug Hair Clip 6 Pack,BB-ACC-003,£10.00,Accessories
-Butterfly Wing Pattern Stud Earrings,BB-ACC-005,£6.00,Accessories
-Magnifying Glass,BB-ACC-002,£5.00,Accessories
-Sticker Pack,BB-ACC-004,£2.00,Accessories
-Wood Badge,BB-ACC-001,£5.00,Accessories
-Atlas Beetle Large Frame,BB-BEE-006,£70.00,Beetles
-Cockchafer Beetle S.Frame,BB-BEE-005,£25.00,Beetles
-Longhorn Beetle S.Frame,BB-BEE-002,£30.00,Beetles
-Rutelinae beetle,BB-BEE-001,£30.00,Beetles
-Schoutedeniaste Ohkurai Beetle S.Frame,BB-BEE-004,£25.00,Beetles
-Sun Beetle S.Frame,BB-BEE-003,£30.00,Beetles
-"""Beetlejuice"" M.Dome",BB-DOM-005,£45.00,Beetles > Domes
-Sawtooth Stag Beetle M.Dome,BB-DOM-006,£45.00,Beetles > Domes
-Fox Tooth Mini Frame,BB-BON-002,£6.00,Bones
-Mini Pig Tooth Curio Dome,BB-BON-001,£5.00,Bones
-Muntjac Skull,BB-BON-003,£45.00,Bones
-Small Pyro Sheep Jaws,BB-BON-004,£15.00,Bones
-Belisama Jezebel S.Frame,BB-BUT-019,£30.00,Butterflies
-Black Veined Whitw Butterfly S.Frame,BB-BUT-009,£35.00,Butterflies
-Brazilian Owl Butterfly M.Frame,BB-BUT-023,£45.00,Butterflies
-Commom Lime Butterfly M.Frame,BB-BUT-018,£30.00,Butterflies
-Common Cruiser Butterfly M.Frame,BB-BUT-006,£35.00,Butterflies
-Double White Butterfly M.Frame,BB-BUT-016,£40.00,Butterflies
-Floating Glass Butterfly Wing Frame,BB-BUT-003,£8.00,Butterflies
-Juno Silver spot Butterfly S.Frame,BB-BUT-020,£30.00,Butterflies
-Madagsacan White Lady S.Frame,BB-BUT-007,£30.00,Butterflies
-Magpie Crow Butterfly M.Frame,BB-BUT-022,£35.00,Butterflies
-Many Banded Daggerwing Butterfly S.Frame,BB-BUT-011,£30.00,Butterflies
-Mini Mini Butterfly Wing Dome,BB-BUT-002,£4.00,Butterflies
-Mocker Swallowtail Butterfly M.Frame,BB-BUT-005,£40.00,Butterflies
-Mocker Swallowtail Butterfly S.Frame,BB-BUT-008,£30.00,Butterflies
-Orange Gull Butterfly S.Frame,BB-BUT-021,£30.00,Butterflies
-Rusty Tipped Pagw Butterfly M.Frame,BB-BUT-015,£40.00,Butterflies
-Serville Kite Swallowtail M.Frame,BB-BUT-017,£35.00,Butterflies
-Tarot Double Butterfly M.Frame,BB-BUT-014,£40.00,Butterflies
-Tarot Justice Frame - Common Cruiser,BB-BUT-004,£35.00,Butterflies
-Tarot Tawny Rajah M.Frame,BB-BUT-013,£40.00,Butterflies
-The Common Gull Butterfly S.Frame,BB-BUT-012,£30.00,Butterflies
-Zebra Mosaic Butterfly S.Frame,BB-BUT-010,£30.00,Butterflies
-Brimstone Butterfly S.Frame,BB-BBU-002,£30.00,Butterflies > British Butterflies
-European Swallowtail Butterfly S.Frame,BB-BBU-004,£35.00,Butterflies > British Butterflies
-Large White Butterfly S.Frame,BB-BBU-003,£30.00,Butterflies > British Butterflies
-Meadow Brown Butterfly S.Frame,BB-BBU-001,£30.00,Butterflies > British Butterflies
-Small Tortoiseshell Butterfly S.Frame,BB-BBU-005,£30.00,Butterflies > British Butterflies
-Beautiful Autumnal Multi-Butterfly Dome (XL),BB-DOM-001,£70.00,Butterflies > Domes
-Common Green Charaxes,BB-DOM-003,£40.00,Butterflies > Domes
-Five-Bar Swordtail Butterfly M.Dome,BB-DOM-002,£50.00,Butterflies > Domes
-Herminia Glider Butterfly M.Dome,BB-DOM-004,£45.00,Butterflies > Domes
-Holy Blue Butterfly S.Frame,BB-BUT-001,£35.00,"Butterflies, Butterflies > British Butterflies"
-Owl Pellet Dissection Kit,BB-KIT-001,£10.00,Kits
-Death's Head Hawk Moth Frame (A1),BB-MOT-001,£55.00,Moths
-Buff tail Bumblebee S.Frame,BB-INS-001,£30.00,"Other Insects, Spiders & Scorpions"
-Giant Tailess Whip Scorpion M.Frame,BB-INS-008,£40.00,"Other Insects, Spiders & Scorpions"
-Hapalotremus Carabaya Tarantula M.Frame,BB-INS-010,£40.00,"Other Insects, Spiders & Scorpions"
-Java Tarantula M.Frame,BB-INS-003,£55.00,"Other Insects, Spiders & Scorpions"
-Large Vietnam Forest Scorpion M.Frame,BB-INS-009,£45.00,"Other Insects, Spiders & Scorpions"
-Leaf Footed Bug S.Frame,BB-INS-004,£35.00,"Other Insects, Spiders & Scorpions"
-Leaf Insect M.Frame,BB-INS-006,£40.00,"Other Insects, Spiders & Scorpions"
-Red- Headed Centipede M.Frame,BB-INS-007,£50.00,"Other Insects, Spiders & Scorpions"
-Trilobite Beetle S.Frame,BB-INS-002,£35.00,"Other Insects, Spiders & Scorpions"
-Water Stick Insect S.Frame,BB-INS-005,£30.00,"Other Insects, Spiders & Scorpions"
+Item name in Square,SKU to set in Square,Price,Category,Stock in Square on 10 Dec 2026
+Bug Hair Clip 6 Pack,BB-ACC-003,£10.00,Accessories,4
+Butterfly Wing Pattern Stud Earrings,BB-ACC-005,£6.00,Accessories,12
+Magnifying Glass,BB-ACC-002,£5.00,Accessories,3
+Sticker Pack,BB-ACC-004,£2.00,Accessories,17
+Wood Badge,BB-ACC-001,£5.00,Accessories,19
+Atlas Beetle Large Frame,BB-BEE-006,£70.00,Beetles,1
+Cockchafer Beetle S.Frame,BB-BEE-005,£25.00,Beetles,1
+Longhorn Beetle S.Frame,BB-BEE-002,£30.00,Beetles,1
+Rutelinae beetle,BB-BEE-001,£30.00,Beetles,1
+Schoutedeniaste Ohkurai Beetle S.Frame,BB-BEE-004,£25.00,Beetles,1
+Sun Beetle S.Frame,BB-BEE-003,£30.00,Beetles,1
+"""Beetlejuice"" M.Dome",BB-DOM-005,£45.00,Beetles > Domes,0
+Sawtooth Stag Beetle M.Dome,BB-DOM-006,£45.00,Beetles > Domes,1
+Fox Tooth Mini Frame,BB-BON-002,£6.00,Bones,not listed in the online shop
+Mini Pig Tooth Curio Dome,BB-BON-001,£5.00,Bones,3
+Muntjac Skull,BB-BON-003,£45.00,Bones,3
+Small Pyro Sheep Jaws,BB-BON-004,£15.00,Bones,1
+Belisama Jezebel S.Frame,BB-BUT-019,£30.00,Butterflies,1
+Black Veined Whitw Butterfly S.Frame,BB-BUT-009,£35.00,Butterflies,1
+Brazilian Owl Butterfly M.Frame,BB-BUT-023,£45.00,Butterflies,1
+Commom Lime Butterfly M.Frame,BB-BUT-018,£30.00,Butterflies,1
+Common Cruiser Butterfly M.Frame,BB-BUT-006,£35.00,Butterflies,1
+Double White Butterfly M.Frame,BB-BUT-016,£40.00,Butterflies,1
+Floating Glass Butterfly Wing Frame,BB-BUT-003,£8.00,Butterflies,4
+Juno Silver spot Butterfly S.Frame,BB-BUT-020,£30.00,Butterflies,1
+Madagsacan White Lady S.Frame,BB-BUT-007,£30.00,Butterflies,1
+Magpie Crow Butterfly M.Frame,BB-BUT-022,£35.00,Butterflies,1
+Many Banded Daggerwing Butterfly S.Frame,BB-BUT-011,£30.00,Butterflies,1
+Mini Mini Butterfly Wing Dome,BB-BUT-002,£4.00,Butterflies,4
+Mocker Swallowtail Butterfly M.Frame,BB-BUT-005,£40.00,Butterflies,3
+Mocker Swallowtail Butterfly S.Frame,BB-BUT-008,£30.00,Butterflies,1
+Orange Gull Butterfly S.Frame,BB-BUT-021,£30.00,Butterflies,not listed in the online shop
+Rusty Tipped Pagw Butterfly M.Frame,BB-BUT-015,£40.00,Butterflies,1
+Serville Kite Swallowtail M.Frame,BB-BUT-017,£35.00,Butterflies,1
+Tarot Double Butterfly M.Frame,BB-BUT-014,£40.00,Butterflies,1
+Tarot Justice Frame - Common Cruiser,BB-BUT-004,£35.00,Butterflies,1
+Tarot Tawny Rajah M.Frame,BB-BUT-013,£40.00,Butterflies,not listed in the online shop
+The Common Gull Butterfly S.Frame,BB-BUT-012,£30.00,Butterflies,1
+Zebra Mosaic Butterfly S.Frame,BB-BUT-010,£30.00,Butterflies,1
+Brimstone Butterfly S.Frame,BB-BBU-002,£30.00,Butterflies > British Butterflies,1
+European Swallowtail Butterfly S.Frame,BB-BBU-004,£35.00,Butterflies > British Butterflies,not listed in the online shop
+Large White Butterfly S.Frame,BB-BBU-003,£30.00,Butterflies > British Butterflies,1
+Meadow Brown Butterfly S.Frame,BB-BBU-001,£30.00,Butterflies > British Butterflies,1
+Small Tortoiseshell Butterfly S.Frame,BB-BBU-005,£30.00,Butterflies > British Butterflies,1
+Beautiful Autumnal Multi-Butterfly Dome (XL),BB-DOM-001,£70.00,Butterflies > Domes,1
+Common Green Charaxes,BB-DOM-003,£40.00,Butterflies > Domes,1
+Five-Bar Swordtail Butterfly M.Dome,BB-DOM-002,£50.00,Butterflies > Domes,1
+Herminia Glider Butterfly M.Dome,BB-DOM-004,£45.00,Butterflies > Domes,not listed in the online shop
+Jute Wrap Small Dome,BB-DOM-007,£20.00,Butterflies > Domes,5
+Holy Blue Butterfly S.Frame,BB-BUT-001,£35.00,"Butterflies, Butterflies > British Butterflies",1
+Owl Pellet Dissection Kit,BB-KIT-001,£10.00,Kits,not listed in the online shop
+Death's Head Hawk Moth Frame (A1),BB-MOT-001,£55.00,Moths,not listed in the online shop
+Buff tail Bumblebee S.Frame,BB-INS-001,£30.00,"Other Insects, Spiders & Scorpions",1
+Giant Tailess Whip Scorpion M.Frame,BB-INS-008,£40.00,"Other Insects, Spiders & Scorpions",1
+Hapalotremus Carabaya Tarantula M.Frame,BB-INS-010,£40.00,"Other Insects, Spiders & Scorpions",1
+Java Tarantula M.Frame,BB-INS-003,£55.00,"Other Insects, Spiders & Scorpions",1
+Large Vietnam Forest Scorpion M.Frame,BB-INS-009,£45.00,"Other Insects, Spiders & Scorpions",1
+Leaf Footed Bug S.Frame,BB-INS-004,£35.00,"Other Insects, Spiders & Scorpions",1
+Leaf Insect M.Frame,BB-INS-006,£40.00,"Other Insects, Spiders & Scorpions",1
+Red- Headed Centipede M.Frame,BB-INS-007,£50.00,"Other Insects, Spiders & Scorpions",1
+Trilobite Beetle S.Frame,BB-INS-002,£35.00,"Other Insects, Spiders & Scorpions",1
+Water Stick Insect S.Frame,BB-INS-005,£30.00,"Other Insects, Spiders & Scorpions",1
