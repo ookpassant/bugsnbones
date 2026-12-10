@@ -6,6 +6,9 @@ store.
 
 ![The homepage](screenshot.png)
 
+**To see it running:** [demo/README.md](demo/README.md) has a link that starts
+a working copy of the site in your browser — no hosting or installing needed.
+
 The design takes its cues from the thing being sold: a specimen in a drawer.
 Headings are set on hairline rules like collection labels, product photographs
 sit on a white mount inside a thin frame, and the palette is bone, parchment
@@ -37,6 +40,7 @@ bolted on.
 
 1. Zip this folder and upload it under **Appearance → Themes → Add New →
    Upload Theme**, or copy the folder to `wp-content/themes/bugs-bones`.
+   Leave out `demo/` (14 MB, only used by the live preview) and `tools/`.
 2. Activate it.
 3. Install and activate **WooCommerce**, and run its setup wizard. Set the
    country to United Kingdom and the currency to GBP.
@@ -60,9 +64,9 @@ bolted on.
 The header and footer already link to every page in this table, so **each of
 those links is a "page not found" until its page exists** with that address.
 Either create the page or delete the link (Appearance → Editor → Patterns →
-Template Parts). All the theme's built-in links also assume WordPress is
-installed at the root of the domain (`example.com/shop/`, not
-`example.com/blog/shop/`).
+Template Parts). The built-in links are written as `/shop/`, `/about/` and so
+on; if WordPress is installed in a sub-folder (`example.com/new/`) the theme
+adds the folder to them automatically.
 
 > The two pattern pages **must** use the *Page — full width, no title*
 > template, set in the editor sidebar under **Page → Template**. They carry
@@ -159,9 +163,15 @@ if you ever use it:
   Square.
 - The photo links point at Square's servers. Import while the Square Online
   site still exists, or the photographs will not download.
-- It has no descriptions, and sets every item to a stock of 1, sold
-  individually. Correct the stock for anything made in batches (stickers,
-  badges, hair clips, kits).
+- It carries the 17 product descriptions found on the Square shop. Another 38
+  products have no description there, so theirs are blank. The remaining six
+  were no longer listed when descriptions were collected on 10 December, so
+  could not be checked: Death's Head Hawk Moth Frame, European Swallowtail,
+  Fox Tooth Mini Frame, Herminia Glider Dome, Orange Gull and Tarot Tawny
+  Rajah. Those six are still in the file, with stock 1 — remove them, or set
+  them to out of stock, if they have sold.
+- It sets every item to a stock of 1, sold individually. Correct the stock
+  for anything made in batches (stickers, badges, hair clips, kits).
 
 **5. Check the menu links.** The Shop menu in the header has a link per
 category, written to match the categories as they stand today. Square decides
@@ -345,6 +355,7 @@ parts/              Announcement bar, header and footer
 patterns/           Homepage sections and ready-made pages
 tools/products.csv  Catalogue snapshot (backup / no-Square route)
 tools/square-skus.csv  SKU worksheet for the Square catalogue
+demo/               Live preview: Playground blueprint and site snapshot
 ```
 
 ### Three decisions worth knowing about

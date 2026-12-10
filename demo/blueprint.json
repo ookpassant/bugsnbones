@@ -1,0 +1,36 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Bugs & Bones — theme preview",
+		"description": "A throwaway copy of the Bugs & Bones shop: the theme, WooCommerce, the 61 products and the main pages. Nothing here is saved, and no order can be paid for.",
+		"author": "ookpassant"
+	},
+	"landingPage": "/",
+	"login": false,
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "importWordPressFiles",
+			"wordPressFilesZip": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/ookpassant/bugsnbones/wobot/fervent-fermi-s1733d/demo/site.zip"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		}
+	]
+}

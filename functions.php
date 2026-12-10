@@ -143,6 +143,41 @@ function bugs_bones_register_pattern_category(): void {
 add_action( 'init', 'bugs_bones_register_pattern_category', 9 );
 
 /**
+ * Keep the theme's built-in links working when WordPress is not at the root
+ * of its domain.
+ *
+ * The menus, buttons and tiles that ship with the theme link to addresses
+ * like `/shop/` and `/commissions/`. Template files are static HTML, so they
+ * cannot ask WordPress where the site lives. On a site installed at
+ * `example.com/shop-preview/` — or a WordPress Playground demo, which always
+ * runs under a path — those links would all point outside the site.
+ *
+ * This prefixes root-relative links with the site's path as blocks render.
+ * On an ordinary root install the path is empty and it does nothing at all.
+ * Nested blocks are filtered more than once, so the pattern skips links that
+ * already carry the prefix.
+ *
+ * @param mixed $block_content Rendered block HTML.
+ * @return mixed
+ */
+function bugs_bones_subdirectory_links( $block_content ) {
+	static $path = null;
+
+	if ( null === $path ) {
+		$path = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+	}
+
+	if ( '' === $path || ! is_string( $block_content ) || false === strpos( $block_content, 'href="/' ) ) {
+		return $block_content;
+	}
+
+	$pattern = '~href="/(?!/)(?!' . preg_quote( $path, '~' ) . '(?:/|"))~';
+
+	return preg_replace( $pattern, 'href="/' . $path . '/', $block_content ) ?? $block_content;
+}
+add_filter( 'render_block', 'bugs_bones_subdirectory_links' );
+
+/**
  * Load WooCommerce-specific adjustments only when the plugin is active, so
  * the theme still works (as a brochure site) if WooCommerce is switched off.
  */
